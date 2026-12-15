@@ -19,6 +19,15 @@ Este é o monorepo [iagokoch/horangotango](https://github.com/iagokoch/horangota
 - **N3:** continuidade, com os quatro FRs restantes e as evoluções documentadas. O
   [handoff](docs/handoff/README.md) orienta a equipe que receber o projeto.
 
+## Caso de backend em Java
+
+Durante uma devolução, a API podia responder que o empréstimo ainda estava ativo e, ao mesmo tempo, trazer o checklist da devolução recém-concluída. As consultas separadas podiam enxergar estados diferentes do PostgreSQL.
+
+Na entrega v2.0, [Iago Koch](https://github.com/iagokoch) aplicou `REPEATABLE READ` à transação de leitura do empréstimo. A resposta passou a usar o mesmo snapshot para o status e os checklists. O teste de integração usa PostgreSQL via Testcontainers e faz a devolução terminar enquanto a consulta está em andamento.
+
+- [PR #32 com o diagnóstico, a correção e o resultado dos testes](https://github.com/iagokoch/horangotango/pull/32)
+- [Teste LoanReadConsistencyIT](backend/src/test/java/com/monitoolring/api/controller/LoanReadConsistencyIT.java)
+
 ## Equipe
 
 A equipe **checkflow** recebeu o case **Monitoolring** do grupo **horangotango**, cujos repositórios
@@ -43,6 +52,7 @@ dos dois milestones.
 
 ## Sumário
 
+- [Caso de backend em Java](#caso-de-backend-em-java)
 - [Equipe](#equipe)
 - [Domínio e ciclo da ferramenta](#domínio-e-ciclo-da-ferramenta)
 - [Estrutura do monorepo](#estrutura-do-monorepo)
